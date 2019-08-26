@@ -1,203 +1,144 @@
-FUNCTION THAT RETURNS A REFERENCE VS A REFERENCE TO A FUNCTION:
-THINGS TO REMEMBER:
-1. "*" Indirection Operator (means the value stored at the address of this variable)
-1. "&" Address of Operator
-1. Why use pointers:
-    1. Managing data on the FREE STORE!!!
-    1. Accessing CLASS MEMBER DATA and FUNCTIONS!!!
-    1. Passing variables BY REFERENCE to allow a function access the data directly without making a copy and returning!
-1. Memory (Cache, RAM, Bulk?):
-    1. Global namespace: stores Global Variables
-    1. Register(built in right into CPU so I guess it's cache): stores instruction pointer and so on
-    1. Code Space: stores the code
-    1. Stack(RAM?): stores local variables and f-ion parameters.
-    1. Free Store (The bulkiest; Hard Drive or RAM?): stores remaining memory
-1. To allocate memory, use "new type". To Deallocate memory, use "delete object_address"
-1. When creating an object from a class:
-    1. Use the constructor to allocate items from the heap/stack
-    1. Use destructor to deallocate items from the heap/stack (dont forget to test the pointer for NULL before deallocating) since the destructor is called every time an object is being deleted: delete pPtr_to_object see page 239 for a good example.
-1. Memory Leak can occur:
-    1. When the pointer used to point to allocated memory goes out of scope (at the end of function);
-    1. When reassining the pointer to point somewhere else without deallocating the memory it currently points to.
-    1. Stray pointer: Deallocating memory without setting its pointer to NULL results in a stray pointers which still points to the same memory block but that memory block is now used for something else.
-1. If a method of a class is defined during the class declarationr, this method is defined as an inline function/method automatically.
-1. THIS pointer: Each class member function/method has a hidden parameter THIS pointer. THIS pointer is automatically set to point to the object of the declared class. Thus, it can be used on data and methods within definitions local to that object. See page 244.
-1. Reference has properties of an ALIAS (#define) and of a POINTER since it can be used to pass a reference to a function:
-1. Declaring an reference:
+### Chapter 6: Object-Oriented Programming (intro to Classes):
+
+UNDERSTANDING OBJECT-ORIENTED PROGRAMMING:
+1. Terminology from C (C is a PROCEDURAL language as opposed to Object Oriented Language):
+    1. PROCEDURE - smaller units of repeatable activities (functions: add(a,b){return (a + b)})
+    1. STRUCTURES - packages of assembled data (can't containt functions, but can contain pointers to functions) 
+    1. PROCEDURAL - C is a PROCEDURAL language as opposed to Object Oriented Language which makes C difficult to manage, maintain and extend. 
+1. Object-Oriented Languages build a strong link between the Data Structures and the Methods that manipulate that Data and have a closer fit to the way humans think, improving communication and improving the quality of delivered software. C++ was created as a bridge between Object-Oriented Programming and C.
+1. When creating a variable, its TYPE tells you: 
+    1. The amount of memory the variable occupies.
+    1. What kind of information it can hold.
+    1. What kind of actions can be performed on them.
+1. In C, when creating types with a struct, next disadvantages are suffered: 
+    1. Structs and the functions that operate on them aren't cohesive wholes meaning that the libraries' header files have to be referred to find availablle functions that accept parameters of the required type. 
+    1. The data of a Struct is not protected and can change at any instance which may result in interference. 
+    1. The built-in operators don't work on structs. For example, you cannot add two structures as possible with the Objects created using Classes. 
+
+1. In C++, a Class can be used to create a type encapsulates data and functions under one Object! Thus, using this custom type we can create an object that has: 
+    1. Data (normally referred as a Data Member) which is simply saying a storage element. 
+    1. Methods which is simply saying a set of functions. Thus, an Object just like anything else in this world has Physical Features (Data) and Functionality (Methods) that can be performed on its data. 
+
+1. It should be noted that declaring a class d.n. allocate memory. Class is nothing more that a Custom Type you can create. This custom type can later be used to create Object which will consume some of the available memory. In other words, class allows you to come up with all the TYPES let's say animals (puppies and kittens) and it can then be used to create OBJECTS let's say a puppy or a cat with a particular name (Rexy, Bentley).
+
+1. Declaring a Class, syntax:
 
     ```
-    int &alias; // good
-    int & alias; // good
-    int& alias; // NOT GOOD!
-    ```
-    
-1. When the Address of Operator (&) is used on an reference, it returns the address of its target.
-1. A pointer can be set to a target of a reference using: type *ptr = &alias; which is same as type *ptr = &target;
-	Also, this is dangerous since you might accidentally deallocate the target thus leaving the reference that's aliased to nothing.
-1. DO NOT ATTEMPT TO REASSIGN A REFERENCE!!!
-1. Reference can be initialzied to NULL as long as it's not used while initialized to NULL -- STAY AWAY FROM THIS NULL INITIALIZATION!
-1. We say PASSING BY REFERENCE when using a pointer, and we say PASSING A REFERENCE when using a reference/alias.
-1. When passing an OBJECT by VALUE, an other copy of this object is made thus the memory is consumed: Use Pointers and References to save memory.
-1. USING CONST:
-    1. To be safe, use const type *ptr to pass an access to an object even if the class is not of the const type. Using CONST TYPE make the pointer of READ ONLY type. It can only pull information out of this object but it can't change the object data.
-    1. When declaring a method inside a class, use keyword const to make it a read only method: type GetData() const {return SomeData;}
-    1. When passing a pointer that point to an object, use next trick to make the function think that it's a READ ONLY TYPE Object even if it's not:
-
-    ```
-    const type * func(const type *ptr)
-		{
-		some stuff goes here. Similar trick can be used on REFERENCES, justsSee page 276 and 278 for details!
-		}
+    class Cat
+    {
+    unsigned int itsAge;
+    unsigned int itsWeight;
+    void meow();
+    };
     ```
 
-1. Remember:
+1. This class can then be used just like any type to create an Instance of an Object: ``Cat Frisky``; where Cat is a type just like int (example: int var1), and Frisky is the object just like var1 (example: int var1).
+
+1. To access a Class Member, the dot operator (.) has to be used just as it's done with Structures:
+
+    Frisky.itsAge = 5;
+    Frisky.meow();
+
+1. House Standard - is a particular Naming Standard used by a particular company of programmers. 
+
+1. Class Access; can be of next 3 types: 
+    1. Public (visible to everyone) - can be accessed by the Clients from the outside world! 
+    1. Protected (visible to base class and derived classes) - can be accessed only within methods of the class itself or the methods of the derived classes! 
+    1. Private (visible to base class only) - can be accessed only within methods of the class itself! 
+
+1. Specifying ACCESS, syntax:
+
+    ```
+    class Cat
+    {
+    public:
+    void setAge(unsigned int age){itsAge = age};
+    unsigned int getAge();
+    void setWeight(unsigned int weight){itsWeight = weight};
+    unsigned int getWeight();
+    void meow();
   
-    ```const type *ptr``` is a pointer to a type const. Meaning, pointer can't change Data. \
-    ```type * const ptr``` is a constant pointer. Can be set to point to one object and it CANNOT be reset to point to another object after. \
-    ```const type * const ptr``` can only point to one object and can't change Data in that object.
+    private:
+    unsigned int itsAge;
+    unsigned int itsWeight;
+    };
+    ```
 
-1. Example Code:
+1. Notice, the access keyword (PUBLIC, PRIVATE) does NOT require any blocking {}. Everything after keyword PRIVATE is of private access, and everything after keyword PUBLIC is of public access. 
+
+1. Use the PRIVATE/PROTECTES access' to isolate the declared data from the outside world. These access types require PUBLIC methods (called ACCESSOR FUNCTIONS) to be used to allow the outside world to manipulate this private data content. Thus, we introduce the concept of SETS & GETS. The SETS & GETS methods are public functions used to write or read the  private/protected data. 
+ 
+1. The benefit of SETS & GETS is that if the names of the data members is to be revised at some point, let's say from itsAge to catAge, the code that accesses an instance's age through the getAge() method doesn't have to change. Only the getAge() method implementation has to be revised to read the content of the right data member! If we used a direct access (Frisky.itsAge = 5;), every line of code where the Frisky's age is set has to be revised as well which is a problem. In case of the method getAge, we don't need to change anything in user's code, only the method implemented by the developer has to change (setAge(){itsAge = 5};)!
+
+1. CONSTRUCTOR: 
+    1. Special member f-ion used to initialize the data members of a class. 
+    1. Can accept argument (optional), but can NOT return data. 
+    1. Is a class method but MUST have the same name as the class. 
+    1. The DEFAULT CONSTRUCTOR takes no argument, performs nothing. It's just there, but does nothing. If you provide a constructor, the compiler will not provide a default one! This can be dangerous when the constructor provided by user accepts arguments but does not have default parameters for those arguments! 
+
+1. DESTRUCTOR: 
+    1. Used to cleanup during the delete of your object. 
+    1. Does NOT accept arguments. Does NOT return values. 
+    1. Has the same name as class with tilde in front of it. Ex: ~Cat(); 
+    1. The DEFAULT DECONSTRUCTOR performs nothing. It's just there, but does nothing. 
+
+1. CONST Member Function: 
+    1. when method is included with a CONST keyword after the argument list parentheses, the method is restricted from changing the content of the data members. Thus, it's a read only method. 
+    1. It's common for an accessor function to be of const type. Ex: void getMethod() const; 
+    1. It has mainly a debugging purpose. It's a good practice to declare as many methods of CONST type as possible. This allows the compiler to catch your errors and prevents serious bugs. 
+
+1. Clients: parts of the program that create and use Objects of the class you provide. 
+
+1. Class Interface: is the Declaration of the class. It's called Interface since the user uses the class Declaration as a reference to how to use the class. 
+
+
+
     ```
     #include <iostream>
     
-    class SimpleCat
+    // Class Interface starts here and strentches through the next 23 lines:
+    class Cat
     {
     public:
-      SimpleCat();
-      ~SimpleCat() {}
-      void SetAge(int age) { itsAge = age; }
-      int GetAge() const { return itsAge; } // Using keyword const, we made it read only function. IT CANNOT CAUSE CHANGES TO THE OBJECT OF THIS CLASS!
     
-      void SetWeight(int weight) { itsWeight = weight; }
-      int GetWeight() const { return itsWeight; }
+    // CONSTRUCTOR:
+      Cat(int age = 1, int weight = 5) { itsAge = age; itsWeight = weight; };
+    
+    // DESTRUCTOR:
+      // notice, even so the DESTRUCTOR doesn't do anything, we still have to define it by using an empty block { } or a cout statement:
+      ~Cat() { std::cout << "Destructor envoked; it's content could've been left empty;\n"; }; 
+    
+    // PUBLIC ACCESSORs:
+    // Putting the definition of this method into the class interface make this method's implementation of type INLINE. 
+    // Notice, since this is a SET kind of method, it is not of a const type.
+      void setAge(int age) { itsAge = age; };
+    
+      // Putting the definition of this method into the class interface make this method's implementation of the type INLINE. 
+    // Also, using the const keyword right after the method's tag, we restrict this method from being able to change 
+    // the content of data members:int getAge() const { return itsAge; }; 
+      void setWeight(unsigned int weight) { itsWeight = weight; };
+      int getWeight() const { return itsWeight; };
+    
+    // OUR CAT CAN MEOW NOW:
+      void meow() const { std::cout << "Meow-meow. Feed me, you, B@$T@ЯD. \n"; };
     
     private:
+      // All the data members are private:
       int itsAge;
       int itsWeight;
     };
     
-    SimpleCat::SimpleCat()
-    {
-      itsAge = 1;
-      itsWeight = 1;
-      std::cout << "SimpleCat Object Created!";
-    }
-    
-    
-    int Func1(int z);
-    
-    // THIS IS A FUNCTION THAT RETURNS A REFERENCE 
-    SimpleCat & Func();
-    
-    // THIS IS DECLARATION OF A REFERENCE TO A FUNCTION "int (&Func2)(int z)" AND ITS INITIALIZATION TO THE FUNCTION "Func1;"
-    int(&Func2)(int z) = Func1;
-    
-    // REFERENCE TO A FUNCTION THAT RETURNS A REFERENCE:
-    // SimpleCat & (&rFunc3)() :	IS A DECLARATION OF A REFERENCE TO A FUNCTION WHERE THE REFERENCED FUNCTION RETURNS A REFERENCE.
-    // Func :						IS THE FUNCTION TO BE REFERENCED.
-    SimpleCat & (&rFunc3)() = Func;
-    
-    //POINTER TO A FUNCTIONS THAT RETURNS A REFERENCE
-    // SimpleCat & (*func4)() :		IS A DECLARATION OF A POINTER TO A FUNCTION WHERE THE POINTED FUNCTION RETURNS A REFERENCE.
-    // Func :						IS THE FUNCTION TO BE REFERENCED.
-    SimpleCat & (*func4)() = Func;
-    
-    //const SimpleCat *pReadOnlyPtr = new SimpleCat; // THIS POINTER CANNOT BE USED TO SET WEIGHT OR AGE
-    SimpleCat * const pStaticPtr = new SimpleCat; // THIS POINTER CANNOT CHANGE THE OBJECT IT POINTS TO!
-    
-    
     int main()
     {
-      int x = 0;
-    
-      // the Func() function returns a reference to an object that was allocated using the Func(). 
-      SimpleCat & rCat = Func();
-    
-      // using a reference(not a pointer) to function, call the function!!! The benefit of it is that we can pass this refernece to a function!
-      Func2(5);
-    
-      std::cout << "--------------------------------------------------------------------\n";
-      // REFERENCE TO A FUNCTION THAT RETURNS A REFERENCE:
-      //Let's play with the pointer to the function that returns a reference:
-      // The rFunc3() is an alias to a Func(); Thus the Func() is called using an alias.
-      // The rFunc3() returns and alias to a newly allocated Object 
-      // The new reference rCat3 is created and set as an alias to the reference returned by rFunc3().
-      SimpleCat & rCat3 = rFunc3(); // rFunc3() aliases Func()
-      std::cout << "rCat3.GetAge() returns : " << rCat3.GetAge() << "\n\n";
-      std::cout << "rCat3.GetWeight() returns : " << rCat3.GetWeight() << "\n\n";
-    
-      std::cout << "Let's set the age: ";
-      std::cin >> x;
-      rCat3.SetAge(x);
-      std::cout << "\n ";
-      std::cout << "Let's check the age of rCat3.GetAge() now: " << rCat3.GetAge() << "\n\n";
-    
-      std::cout << "Let's set the weight: ";
-      std::cin >> x;
-      rCat3.SetWeight(x);
-      std::cout << "\n";
-      std::cout << "Let's check the weight of rCat3.WeightAge() now: " << rCat3.GetWeight() << "\n\n";
-    
-      std::cout << "--------------------------------------------------------------------\n";
-      // POINTER TO A FUNCTION WHICH RETURNS A REFERENCE:
-      // Let's play with the pointer to the function that returns a reference:
-      // The pFunc4() is a pointer to a Func(); Thus the Func() is called using an pointer.
-      // The pFunc4() returns and alias to a newly allocated Object 
-      // The new reference pCat4 is created and set as an alias to the reference returned by pFunc4().
-      SimpleCat & pCat4 = func4();
-    
-      std::cout << "Let's set the age: ";
-      std::cin >> x;
-      pCat4.SetAge(x);
-      std::cout << "\n ";
-      std::cout << "Let's check the age of rCat3.GetAge() now: " << pCat4.GetAge() << "\n\n";
-    
-      std::cout << "Let's set the weight: ";
-      std::cin >> x;
-      pCat4.SetWeight(x);
-      std::cout << "\n";
-      std::cout << "Let's check the weight of rCat3.WeightAge() now: " << pCat4.GetWeight() << "\n\n";
-    
-      std::cout << "--------------------------------------------------------------------\n";
-      //CONST TYPE POINTER WHICH CANNOT CAUSE CHANGES TO AN OBJECT:
-      const SimpleCat *pReadOnlyPtr = new SimpleCat; // THIS POINTER CANNOT BE USED TO SET WEIGHT OR AGE
-    
-      std::cout << "(*pReadOnlyPtr).GetAge() returns: " << (*pReadOnlyPtr).GetAge() << "\n\n";
-      std::cout << "Let's now set the age using (*pReadOnlyPtr).SetAge() : ";
-      std::cin >> x;
-      //(*pReadOnlyPtr).SetAge(x); // AS EXPECTED, THIS WILL NOT WORK SINCE IT'S A CONST TYPE POINTER (READ ONLY POINTER)
-      std::cout << "\n (*pReadOnlyPtr).GetAge() returns: " << (*pReadOnlyPtr).GetAge() << "\n\n";
-    
-      std::cout << "--------------------------------------------------------------------\n";
-      // POINTER TO A REFERENCE(to a referenced object): 
-      //Since using the (&) Address of Operator on a reference returns the address of a target the reference is aliased to, we
-      // can set a pointer to a target using the &reference:
-      SimpleCat *pPtr = new SimpleCat;
-      SimpleCat & rAlias = *pPtr; // no rAlias is a reference/alias to the same piece of memory the pPtr points to!
-                    // Finally let's set the pointer to point to the aliased object:
-      SimpleCat *pPtrToRef = &rAlias; // Here &Alias will return the address of the target the alias is a reference to!
-      std::cout << "Let's see what our pointer returns now:" << " \n (*pPtrToRef).GetAge() returns: " << (*pPtrToRef).GetAge() <<
-        " \n (*pPtrToRef).GetWeight() returns: " << (*pPtrToRef).GetWeight() << "\n\n";
-      (*pPtrToRef).SetAge(99);
-      (*pPtrToRef).SetWeight(1000);
-      std::cout << "Let's see what our pointer returns now:" << " \n (*pPtrToRef).GetAge() returns: " << (*pPtrToRef).GetAge() <<
-        " \n (*pPtrToRef).GetWeight() returns: " << (*pPtrToRef).GetWeight() << "\n\n";
-    
-      std::cout << "\n--------------------------------------------------------------------\n";
-      std::cout << "Press any key+return to finish" << std::endl;
-      std::cin >> x;
-    }
-    
-    SimpleCat & Func() // THIS IS A FUNCTION THAT RETURNS A REFERENCE 
-    {
-      SimpleCat *ptr = new SimpleCat();
-      std::cout << "ptr: " << ptr << std::endl;
-      return *ptr;
-    }
-    
-    int Func1(int z) // THIS IS A FUNCTION WE WILL CREATE AN ALIAS FOR USING THE FUNC2 REFERENCE!!!!
-    {
-      std::cout << "Using a reference to a function, z is " << z << "\n\n";
-      return (z + 1);
+      // Object Frisky is instantiated by the Client:
+      Cat Frisky(10,10);
+      std::cout << "Frisky is a cat that is " << Frisky.getAge() << " years old. \n";
+      std::cout << "Frisky's weight is " << Frisky.getWeight() << " kilos. \n";
+      Frisky.setAge(5);
+      Frisky.setWeight(15);
+      std::cout << "Frisky is a cat that is " << Frisky.getAge() << " years old \n";
+      std::cout << "Frisky's weight is " << Frisky.getWeight() << " kilos. \n";
+      Frisky.meow();
+      system("pause");
     }
     ```
