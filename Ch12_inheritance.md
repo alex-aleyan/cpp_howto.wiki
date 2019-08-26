@@ -1,7 +1,7 @@
 INHERITANCE:
-  * A Class that adds new functionality to an existing class is said to be **DERIVED** from that original class where is the original class is said to be the **BASE CLASS** of the **DERIVED CLASS**.
-  * **STUBBING-OUT** a function means you'll write only enough to show that the function was called; good practice for debugging/learning.
-  * Class Derivation Syntax:
+  1. A Class that adds new functionality to an existing class is said to be **DERIVED** from that original class where is the original class is said to be the **BASE CLASS** of the **DERIVED CLASS**.
+  1. **STUBBING-OUT** a function means you'll write only enough to show that the function was called; good practice for debugging/learning.
+  1. Class Derivation Syntax:
 
     ```
     class derivedClass : accessType baseClass
@@ -13,8 +13,8 @@ INHERITANCE:
     class Dog : public Mammal
     ```
 
-  * The **BASE CLASS** must be declared earlier before a new class derived: A class cannot be derived from a "yet to be declared" class.
-  * When a new class is derived from a Base Class, the **DERIVED Class does not inherit the CONSTRUCTOR and DESTRUCTOR of the BASE Class**. However, the **CONSTRUCTOR and DESTRUCTOR of the BASE Class are still called when the DERIVED Class is used to create an Object**.
+  1. The **BASE CLASS** must be declared earlier before a new class derived: A class cannot be derived from a "yet to be declared" class.
+  1. When a new class is derived from a Base Class, the **DERIVED Class does not inherit the CONSTRUCTOR and DESTRUCTOR of the BASE Class**. However, the **CONSTRUCTOR and DESTRUCTOR of the BASE Class are still called when the DERIVED Class is used to create an Object**.
   * **ACCESS TYPES**:
     1. **PUBLIC**    - Can be accessed within the class, within derived classes, and by other objects.
     1. **PROTECTED** - Can be accessed within the class, within derived classes, but NOT by other objects.
