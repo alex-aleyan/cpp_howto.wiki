@@ -1,31 +1,38 @@
 INHERITANCE:
-  * A Class that adds new functionality to an existing class is said to be DERIVED from that original class where is the original class is said to be the BASE CLASS of the DERIVED CLASS.
-  * STUBBING-OUT a function means you'll write only enough to show that the function was called; good practice for debugging/learning.
-  * DERIVATION SYNTAX
-  
+  * A Class that adds new functionality to an existing class is said to be **DERIVED** from that original class where is the original class is said to be the **BASE CLASS** of the **DERIVED CLASS**.
+  * **STUBBING-OUT** a function means you'll write only enough to show that the function was called; good practice for debugging/learning.
+  * Class Derivation Syntax:
+
     ```
     class derivedClass : accessType baseClass
-    ex:	class Dog : publcic Mammal
     ```
-  
-  * THE BASE CLASS must be declared earlier before a new class derived: A class cannot be derived from a "yet to be declared" class.
-  * When a NEW class is derived from a BASE Class, the DERIVED Class does not inherit the CONSTRUCTOR and DESTRUCTOR of the BASE Class. However, the CONSTRUCTOR and DESTRUCTOR of the BASE Class are still called when the DERIVED Class is used to create an Object.
-  * ACCESS TYPES:
-    1. PUBLIC - Can be accessed within the class, within derived classes, and by other objects.
-    1. PROTECTED - Can be acces within the class, within derived classes, but NOT by other objects.
-    1. PRIVATE - Can be accessed within their own class only!
-  * INHERITANCE, CONSTRUCTORS and DESTRUCTORS: 
-    * When an Object of a DERIVED Class is created next occurs:
-      1. The BASE CONSTRUCTOR is called first.
-      1. The DERIVED CONSTRUCTOR is called secondly.
+
+    Example:
+
+    ```
+    class Dog : public Mammal
+    ```
+
+  * The **BASE CLASS** must be declared earlier before a new class derived: A class cannot be derived from a "yet to be declared" class.
+  * When a new class is derived from a Base Class, the **DERIVED Class does not inherit the CONSTRUCTOR and DESTRUCTOR of the BASE Class**. However, the **CONSTRUCTOR and DESTRUCTOR of the BASE Class are still called when the DERIVED Class is used to create an Object**.
+  * **ACCESS TYPES**:
+    1. **PUBLIC**    - Can be accessed within the class, within derived classes, and by other objects.
+    1. **PROTECTED** - Can be accessed within the class, within derived classes, but NOT by other objects.
+    1. **PRIVATE**   - Can be accessed within their own class only!
+  * **INHERITANCE, CONSTRUCTORS and DESTRUCTORS**: 
+    * When an Object of a DERIVED Class is created next occurs in this order:
+      1. The **BASE CONSTRUCTOR** is called 1st.
+      1. The **DERIVED CONSTRUCTOR** is called 2nd.
     * When the object of the DERIVED Class is deleted, next occurs:
-      1. The DESTRUCTOR of the DERIVED Class is called first.
-      1. The DESTRUCTOR of the BASE Class is called secondly.
-  * OVERRIDING a BASE CLASS FUNCTION with a function contained in the DERIVED CLASS required declaring a function in the DERIVED Class with the same RETURN TYPE and SIGNATURE(function name and parameters); In other word, the return type, the name of the function and the parameter list must be one to one!
-  * When overriding a method, all the overloaded versions of the original method in the BASE CLASS hide as well. Meaning, if you override a method that takes no parameters, and this method
-	in the base class was overloaded with its versions that take parameters, these overloaded versions are now unaccessible and you must write you own implementation of overloaded versions
+      1. The **DERIVED DESTRUCTOR** is called first.
+      1. The **BASE DESTRUCTOR** is called secondly.
+  * **OVERRIDING** a BASE CLASS FUNCTION with a function contained in the DERIVED CLASS required declaring a function in the DERIVED Class with the same:
+    1. **RETURN TYPE**
+    1. **SIGNATURE**(function name and parameters).
+  * When overriding a method, the **overloaded versions** of the **original method** in the **BASE CLASS** are lost. Meaning if you override a method that takes no parameters, and this method
+	in the base class was overloaded with its versions that takes parameters, these overloaded versions are now unaccessible and you must write you own implementation of overloaded versions
 	for your derived class. See pg 388.
-  * EXTENDING FUNCTIONALITY OF AN INHERITED METHOD: 
+  * Referencing the **original, overridden method** from a **base class**: 
 	If a method in the BASE Class was overridden and yet you'd like to use that method within one of the derived methods or perhaps a construct, you can call the BASE method by specifying the BASE class as the source using BaseClass::method() as shown.
 
     ```
@@ -37,16 +44,18 @@ INHERITANCE:
     ```
   
   * BASE Class initialization can be performed within the CONTRUCTOR of the DERIVED Class by calling the CONSTRUCTOR of the BASE Class in the INITIALIZATION STAGE of the CONSTRUCTOR as follows:
-	DerivedClass(int x) : 
 	
     ```
-    BaseClass(x), // Here we go, we call the BASE Class constructor and provide it with a value to initialize it with 
-    itsValue(x+1) // this is just a piece of data belonging to the Derived class being initialized to x + 1.
-    { std::cout << "hey there \n";}
+    DerivedClass(int x) :
+    {    
+      BaseClass(x), // Here we go, we call the BASE Class constructor and provide it with a value to initialize it with 
+      itsValue(x+1) // this is just a piece of data belonging to the Derived class being initialized to x + 1.
+      { std::cout << "hey there \n";}
+    }
     ```
     
-  * VIRTUAL METHODS: C++ extends its polymorphism to allow pointers of base class type to be assigned to an object of the derived class type.
-	Using the keyword "virtual" in front of the method declared in the BASE class, we let the compiler know that this method is to be overriden by a method with the same name if contained
+  * **VIRTUAL METHODS**: C++ extends its **polymorphism** to allow pointers of base class type to be assigned to an object of the derived class type.
+	Using the keyword "virtual" in front of the method declared in the BASE class, we let the compiler know that this method is to be overridden by a method with the same name if contained
 	in the DERIVED Class! Example:
 	
     ```
@@ -63,7 +72,7 @@ INHERITANCE:
     }
     ```	
 
-  * VIRTUAL DESTRUCTORS: As a rule of thumb you MUST USE VIRTUAL DESTRUCTORS WHEN AT LEAST ONE METHOD IS VIRTUAL!!!
+  * **VIRTUAL DESTRUCTORS**: As a rule of thumb you MUST USE VIRTUAL DESTRUCTORS WHEN AT LEAST ONE METHOD IS VIRTUAL!!!
 	For example, if we remove keyword virtual from the DESTRUCTORS in each class below, deallocating the object the pMammal pointer points to will result
 	in removal of the Mammal part of the object and the memory leak will occur since the Dog and BentleyBear parts will not be deallocated!!! Next output
 	occurs when destructors are not declared as virtual as they are supposed to be declared as:
@@ -94,8 +103,8 @@ INHERITANCE:
     Mammal Destructor.
     ```
     
-  * VIRTUAL COPY CONSTRUCTOR: While there is NO SUCH THING AS VIRTUAL COPY DESTRUCTOR, we can add a virtual method to a class whose implementation will create
-	a copy of a DERIVED Class Object with its values initialize to those of the Object thus  creating a copy of this Object.
+  * **VIRTUAL COPY CONSTRUCTOR**: While there is **NO SUCH THING AS VIRTUAL COPY DESTRUCTOR**, we can add a virtual method to a class whose implementation will create
+	a copy of a DERIVED Class Object with its values initialize to those of the Object thus creating a copy of this Object.
 
   
   
