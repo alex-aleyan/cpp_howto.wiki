@@ -1,5 +1,5 @@
-FUNCTION THAT RETURNS A REFERENCE VS A REFERENCE TO A FUNCTION:
-THINGS TO REMEMBER:
+### Chapter 8 & 9: Function that Returns a Reference vs a Reference to a Function:
+Things to Remember:
 1. "*" Indirection Operator (means the value stored at the address of this variable)
 1. "&" Address of Operator
 1. Why use pointers:
