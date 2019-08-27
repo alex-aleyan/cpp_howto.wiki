@@ -1,5 +1,5 @@
-TEMPLATES also known as PARAMETERIZED TYPES:
-Allows you to crate a class whose objects can vary in type from definition to definition of the class thus allowing the user to specify the type!
+### TEMPLATES also known as PARAMETERIZED TYPES:
+-  Allows you to crate a class whose objects can vary in type from definition to definition of the class thus allowing the user to specify the type!
 
 1. STL - Standard Template Library; provides a standardized set of Container Classes.
 1. Instantiation - creating a specific type from a template. Thus, individual classes created from a template are called "Instances of The Template"!
