@@ -8,10 +8,10 @@ Things to Remember:
     1. Passing variables BY REFERENCE to allow a function access the data directly without making a copy and returning!
 1. Memory (Cache, RAM, Bulk?):
     1. Global namespace: stores Global Variables
-    1. Register(built in right into CPU so I guess it's cache): stores instruction pointer and so on
+    1. Register (built in right into CPU): stores instruction pointer and so on
     1. Code Space: stores the code
-    1. Stack(RAM?): stores local variables and f-ion parameters.
-    1. Free Store (The bulkiest; Hard Drive or RAM?): stores remaining memory
+    1. Stack(Cache, RAM or Bulk Storage): stores local variables and f-ion parameters.
+    1. Free Store (Cache, RAM or Bulk Storage): stores remaining memory.
 1. To allocate memory, use "new type". To Deallocate memory, use "delete object_address"
 1. When creating an object from a class:
     1. Use the constructor to allocate items from the heap/stack
