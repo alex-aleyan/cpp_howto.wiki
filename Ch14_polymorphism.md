@@ -1,4 +1,4 @@
-POLYMORPHISM: (GOLDEN 3: VRITUAL METHODS, TEMPLATES, and MULTIPLE INHERITANCE!!!)
+POLYMORPHISM: (GOLDEN 3: VIRITUAL METHODS, TEMPLATES, and MULTIPLE INHERITANCE!!!)
 *	What multiple inheritance is and how to use it.
 *	What virtual inheritance is and when to use it.
 *	What abstract classes are and when to use them.
