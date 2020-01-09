@@ -15,7 +15,7 @@ UNDERSTANDING OBJECT-ORIENTED PROGRAMMING:
     1. The data of a Struct is not protected and can change at any instance which may result in interference. 
     1. The built-in operators don't work on structs. For example, you cannot add two structures as possible with the Objects created using Classes. 
 
-1. In C++, a Class can be used to create a type encapsulates data and functions under one Object! Thus, using this custom type we can create an object that has: 
+1. In C++, a Class can be used to create a type which encapsulates data and functions under one Object! Thus, using this custom type we can create an object that has: 
     1. Data (normally referred as a Data Member) which is simply saying a storage element. 
     1. Methods which is simply saying a set of functions. Thus, an Object just like anything else in this world has Physical Features (Data) and Functionality (Methods) that can be performed on its data. 
 
