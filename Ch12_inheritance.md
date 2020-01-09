@@ -32,8 +32,7 @@ INHERITANCE:
     1. **RETURN TYPE**
     1. **SIGNATURE**(function name and parameters).
   
-1. When overriding a method, the **overloaded versions** of the **original method** in the **BASE CLASS** are lost. Meaning if you override a method that takes no parameters, and this method
-in the base class was overloaded with its versions that takes parameters, these overloaded versions are now unaccessible and you must write you own implementation of overloaded versions
+1. When overriding a method, the **overloaded versions** of the **original method** in the **BASE CLASS** are lost. Meaning if you override a method that takes no parameters, and this method in the base class was overloaded with its versions that takes parameters, these overloaded versions are now unaccessible and you must write you own implementation of overloaded versions
 for your derived class. See pg 388.
 
 1. Referencing the **original, overridden method** from a **base class**: 
@@ -58,9 +57,7 @@ If a method in the BASE Class was overridden and yet you'd like to use that meth
     }
     ```
   
-1. **VIRTUAL METHODS**: C++ extends its **polymorphism** to allow pointers of base class type to be assigned to an object of the derived class type.
-Using the keyword "virtual" in front of the method declared in the BASE class, we let the compiler know that this method is to be overridden by a method with the same name if contained
-in the DERIVED Class! Example:
+1. **VIRTUAL METHODS**: C++ extends its **polymorphism** to **allow pointers of base class type to be assigned to an object of the derived class type**. Using the keyword "virtual" in front of the method declared in the BASE class, we let the compiler know that this method is to be overridden by a method with the same name if contained in the DERIVED Class! Example:
 
     ```
     Class Mammal // BASE Class
@@ -77,9 +74,7 @@ in the DERIVED Class! Example:
     ```	
 
 1. **VIRTUAL DESTRUCTORS**: As a rule of thumb you MUST USE VIRTUAL DESTRUCTORS WHEN AT LEAST ONE METHOD IS VIRTUAL!!!
-For example, if we remove keyword virtual from the DESTRUCTORS in each class below, deallocating the object the pMammal pointer points to will result
-in removal of the Mammal part of the object and the memory leak will occur since the Dog and BentleyBear parts will not be deallocated!!! Next output
-occurs when destructors are not declared as virtual as they are supposed to be declared as:
+For example, if we remove keyword virtual from the DESTRUCTORS in each class below, deallocating the object the pMammal pointer points to will result in removal of the Mammal part of the object and the memory leak will occur since the Dog and BentleyBear parts will not be deallocated!!! Next output occurs when destructors are not declared as virtual as they are supposed to be declared as:
   
     * output when not using virtual destructor:
 
@@ -107,8 +102,7 @@ occurs when destructors are not declared as virtual as they are supposed to be d
     Mammal Destructor.
     ```
   
-1. **VIRTUAL COPY CONSTRUCTOR**: While there is **NO SUCH THING AS VIRTUAL COPY DESTRUCTOR**, we can add a virtual method to a class whose implementation will create
-a copy of a DERIVED Class Object with its values initialize to those of the Object thus creating a copy of this Object.
+1. **VIRTUAL COPY CONSTRUCTOR**: While there is **NO SUCH THING AS VIRTUAL COPY DESTRUCTOR**, we can add a virtual method to a class whose implementation will create a copy of a DERIVED Class Object with its values initialize to those of the Object thus creating a copy of this Object.
 
   
   
