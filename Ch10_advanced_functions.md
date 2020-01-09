@@ -24,9 +24,21 @@
 
         ```
         <ReturnType> Class::OPERATOR<op> (<ParameterType> & rhs){ return ReturnClass(this->value <op> rhs.value) }
-        int Cat::OPERATOR+ (int &rhs)
-        { 
-            return ReturnClass(this->value + rhs.value)
+
+        Cat Cat::operator+ (Cat &rhs)
+        {
+            this->SetAge( rhs.GetAge() + (*this).GetAge() );
+            this->SetWeight( rhs.GetWeight() + (*this).GetWeight() );
+            return *this;
+        }
+
+        Cat & Cat::operator= (const Cat & rhs)
+        {
+            if (this == &rhs) return *this; // if we are equating lhs object to itself, we don't need to take care of object 
+            pointers locations
+            this->SetAge(rhs.GetAge());
+            this->SetWeight(rhs.GetWeight());
+            return *this; // where this is the pointer to the lhs object so we just reassigning it to itself. 
         }
         ``` 
     1. It's a good idea to provide the class with its own **assignment operator**. This way we can make sure that the pointers contained in the ***lhs*** object are not being set to point to the **same memory locations** where the pointers of the **rhs** object are pointing to. Instead, we should write our own **assignment operator** to make sure that the pointers of the **lhs object** get the values of the pointers of the **rhs object**. Example:
