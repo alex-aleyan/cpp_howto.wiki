@@ -19,7 +19,7 @@ UNDERSTANDING OBJECT-ORIENTED PROGRAMMING:
     1. Data (normally referred as a Data Member) which is simply saying a storage element. 
     1. Methods which is simply saying a set of functions. Thus, an Object just like anything else in this world has Physical Features (Data) and Functionality (Methods) that can be performed on its data. 
 
-1. It should be noted that declaring a class d.n. allocate memory. Class is nothing more that a Custom Type you can create. This custom type can later be used to create Object which will consume some of the available memory. In other words, class allows you to come up with all the TYPES let's say animals (puppies and kittens) and it can then be used to create OBJECTS let's say a puppy or a cat with a particular name (Rexy, Bentley).
+1. It should be noted that declaring a class d.n. allocate memory. Class is nothing more that a Custom Type you can create. This custom type can later be used to create an Object which will consume some of the available memory. In other words, class allows you to come up with all the TYPES let's say animals (puppies and kittens) and it can then be used to create OBJECTS let's say a puppy or a cat with a particular name (Rexy, Bentley).
 
 1. Declaring a Class, syntax:
 
@@ -39,7 +39,7 @@ UNDERSTANDING OBJECT-ORIENTED PROGRAMMING:
     Frisky.itsAge = 5;
     Frisky.meow();
 
-1. House Standard - is a particular Naming Standard used by a particular company of programmers. 
+1. House Standard (a.k.a. Coding Style) - is a particular Naming Standard used by a particular company of programmers. 
 
 1. Class Access; can be of next 3 types: 
     1. Public (visible to everyone) - can be accessed by the Clients from the outside world! 
