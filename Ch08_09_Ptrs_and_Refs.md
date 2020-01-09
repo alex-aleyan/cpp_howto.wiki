@@ -12,15 +12,15 @@ Things to Remember:
     1. Code Space: stores the code
     1. Stack(Cache, RAM or Bulk Storage): stores local variables and f-ion parameters.
     1. Free Store (Cache, RAM or Bulk Storage): stores remaining memory.
-1. To allocate memory, use "new type". To Deallocate memory, use "delete object_address"
+1. To allocate memory, use ```new <type_to_allocate>```. To Deallocate memory, use ```delete <object_address>```
 1. When creating an object from a class:
-    1. Use the constructor to allocate items from the heap/stack
-    1. Use destructor to deallocate items from the heap/stack (dont forget to test the pointer for NULL before deallocating) since the destructor is called every time an object is being deleted: delete pPtr_to_object see page 239 for a good example.
-1. Memory Leak can occur:
+    1. Use the **constructor** to allocate items from the **heap/stack**.
+    1. Use **destructor** to deallocate items from the **heap/stack** (don't forget to test the pointer for NULL before de-allocating) since the destructor is called every time an object is being deleted: ```delete pPtr_to_object``` see page 239 for a good example.
+1. **Memory Leak** can occur:
     1. When the pointer used to point to allocated memory goes out of scope (at the end of function);
-    1. When reassining the pointer to point somewhere else without deallocating the memory it currently points to.
-    1. Stray pointer: Deallocating memory without setting its pointer to NULL results in a stray pointers which still points to the same memory block but that memory block is now used for something else.
-1. If a method of a class is defined during the class declarationr, this method is defined as an inline function/method automatically.
+    1. When reassigning the pointer to point somewhere else without de-allocating the memory it currently points to.
+    1. **Stray pointer**: de-allocating memory without setting its pointer to **NULL** produces a **stray pointer** which still points to the same memory block but that memory block is now used for something else.
+1. If a method of a class is defined during the **class declaration**, this method is defined as an **inline function/method automatically**.
 1. THIS pointer: Each class member function/method has a hidden parameter THIS pointer. THIS pointer is automatically set to point to the object of the declared class. Thus, it can be used on data and methods within definitions local to that object. See page 244.
 1. Reference has properties of an ALIAS (#define) and of a POINTER since it can be used to pass a reference to a function:
 1. Declaring an reference:
@@ -32,16 +32,15 @@ Things to Remember:
     ```
     
 1. When the Address of Operator (&) is used on an reference, it returns the address of its target.
-1. A pointer can be set to a target of a reference using: type *ptr = &alias; which is same as type *ptr = &target;
-	Also, this is dangerous since you might accidentally deallocate the target thus leaving the reference that's aliased to nothing.
-1. DO NOT ATTEMPT TO REASSIGN A REFERENCE!!!
-1. Reference can be initialzied to NULL as long as it's not used while initialized to NULL -- STAY AWAY FROM THIS NULL INITIALIZATION!
-1. We say PASSING BY REFERENCE when using a pointer, and we say PASSING A REFERENCE when using a reference/alias.
-1. When passing an OBJECT by VALUE, an other copy of this object is made thus the memory is consumed: Use Pointers and References to save memory.
-1. USING CONST:
-    1. To be safe, use const type *ptr to pass an access to an object even if the class is not of the const type. Using CONST TYPE make the pointer of READ ONLY type. It can only pull information out of this object but it can't change the object data.
-    1. When declaring a method inside a class, use keyword const to make it a read only method: type GetData() const {return SomeData;}
-    1. When passing a pointer that point to an object, use next trick to make the function think that it's a READ ONLY TYPE Object even if it's not:
+1. A pointer can be set to a target of a reference using: type ```*ptr = &alias;``` which is same as type ```*ptr = &target;``` Also, this is dangerous since you might accidentally de-allocate the target thus leaving the reference that's aliased to nothing.
+1. ***DO NOT ATTEMPT TO REASSIGN A REFERENCE!!!***
+1. Reference can be initialized to NULL as long as it's not used while initialized to NULL -- **STAY AWAY FROM NULL INITIALIZATION OF A REFERENCE!**
+1. We say **PASSING BY REFERENCE** when using a **pointer**, and we say **PASSING A REFERENCE** when using a **reference/alias**.
+1. When **passing an OBJECT by VALUE**, an other copy of this object is made thus the memory is consumed: Use **Pointers** and **References** to save memory.
+1. USING **CONST**:
+    1. To be safe, use ```const type *ptr``` to pass an access to an object even if the class is not of the const type. Using CONST TYPE make the pointer of READ ONLY type. It can only pull information out of this object but it can't change the object data.
+    1. When declaring a method inside a class, use keyword **const** to make it a read only method: ```type GetData() const {return SomeData;}```
+    1. When passing a pointer that point to an object, use next trick to **make the function think that it's a READ ONLY TYPE Object** even if it's not:
 
     ```
     const type * func(const type *ptr)
@@ -50,11 +49,11 @@ Things to Remember:
 		}
     ```
 
-1. Remember:
+1. Remember (ROSO - ```Read Only <type> Set Only *<ptr_name>```):
   
-    ```const type *ptr``` is a pointer to a type const. Meaning, pointer can't change Data. \
-    ```type * const ptr``` is a constant pointer. Can be set to point to one object and it CANNOT be reset to point to another object after. \
-    ```const type * const ptr``` can only point to one object and can't change Data in that object.
+    ```const type *ptr``` is a **ro pointer** to a type const. Meaning, pointer **can't change/write data**. \
+    ```type * const ptr``` is a **constant location pointer**. Can be set to point to one object/location and it CANNOT be reset to point to another object/location after. \
+    ```const type * const ptr``` is a rad-only, set-const pointner; can only point to one object/location and can't change data in that object/location.
 
 1. Example Code:
     ```
