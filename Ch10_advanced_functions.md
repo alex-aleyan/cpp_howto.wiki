@@ -4,7 +4,7 @@
     1. write f-ions to support classes with dynamically allocated variables
   * **Polymorphism/FunctionOverloading**: writing two or more f-ions with the same name but different parameter list.
   * When to use **FUNCTION OVERLOADING** (multiple functions with the same name, but with different parameter lists):
-    1. No reasonable default value exists.
+    1. No reasonable default value exists meaning you are unable to provide a single default function that would work in all cases.
     1. You need different algorithms
     1. Different types need to be supported in the parameter list.
   * IMPORTANT: Whenever you provide a class with a **constructor** that accepts arguments, you must provide a **DEFAULT CONSTRUCTOR**(parameterless consructor)!!! Thus, the **constructor** that accepts __no arguments__ but sets up your object as required!!!
