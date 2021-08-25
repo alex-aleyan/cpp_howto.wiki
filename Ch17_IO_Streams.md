@@ -16,13 +16,13 @@
     1. ```clog```:	Handles buffer error messages that are output to the standard error device, the console screen, and is common to be redirected to log file.
 1. Member Functions of CIN:
     1. ```get()``` with no parameters: returns a value of a character found and returns EOF (Ctrl + Z on DOS, Ctrl + D on Linux) if the end of file is reached! Example:
-    ```c++
-    char ch; 
-    while ( (ch = std::cin.get() ) != EOF) 
-    {		
-        some code comes here
-    }
-    ```
+        ``` c++
+        char ch; 
+        while ( (ch = std::cin.get() ) != EOF) 
+            {		
+                some code comes here
+            }
+            ```
     1. ```get(charTypeBuffer);``` accepts a buffer of type char and returns an iostream object (std::cin) which allows it to be concantenated as std::cin.get(a).get(b) or std::cin.get(a) >> get(b) which is the same.
     1. ```get(pointerToTypeCharArray, sizeOfArray, TerminatingCharacter = '\n');```: where the first argument is the address of the first byte of the array, the second parameter can be sizeof(par1), and the last one is the terminating character which defaults to \n
     1. ```getline(pointerToTypeCharArray, sizeOfArray);```
@@ -77,34 +77,29 @@
 1. Using a file:
     1. First a file has to be opened by declaring an object of ofstream/ifstream class: 
         1. Declaring an object of class ofstream, and naming it fOut. Opening a file for output (to write into the file):
-        
-        ```c++
-        ofstream fOut("myfile.cpp"); 
-        ofstream fOut("myfile.cpp", ios::binary); 
-        OR 
-        ofstream fOut(arrayName); 
-        ofstream fOut(arrayName, ios::binary);
-        ```
-        
+            ```c++
+            ofstream fOut("myfile.cpp"); 
+            ofstream fOut("myfile.cpp", ios::binary); 
+            OR 
+            ofstream fOut(arrayName); 
+            ofstream fOut(arrayName, ios::binary);
+            ```
         1. Declaring an object of class ifstream, and naming it fIn. opening a file for input (to read from the file):
-        
-        ```c++
-        ifstream fIn("myfile.cpp"); 
-        ifstream fIn("myfile.cpp", ios::binary); 
-        OR 
-        ifstream fIn(arrayName);
-        ifstream fIn(arrayName, ios::binary);
-        ```
+            ```c++
+            ifstream fIn("myfile.cpp"); 
+            ifstream fIn("myfile.cpp", ios::binary); 
+            OR 
+            ifstream fIn(arrayName);
+            ifstream fIn(arrayName, ios::binary);
+            ```
         
         1. Note: it should be noted that if the data to be written into a file is the object data, ios::binary should be used!
     1. You can then use the declared object just as you use the CIN or COUT:
-
-    ```c++
-    fOut << "This text will be written directly into the file\n";
-    fOut << bufferArray << endl;
-    fIn.get(ch); //read a character from a file into char type object.
-    ```
-
+        ```c++
+        fOut << "This text will be written directly into the file\n";
+        fOut << bufferArray << endl;
+        fIn.get(ch); //read a character from a file into char type object.
+        ```
     1. Once done with a file stream, remember to close it using close() function as: fIn.close() or fOut.close()
     1. The default behaviour of a stream can be changed using:
         1. ```ios::app``` - Appneds to the end of existing files rather than truncating them
@@ -121,10 +116,10 @@
     1. All of the data can be written at once using write() method which accepts 2 arguments:
         1. type char pointer to the object (you must cast you object to be a char type pointer: (char *) Objectname;
         1. The number of characters expected to be read/written which can be determined using sizeof() function! Note: when writing and object using binary mode, only the object's data is stored in the file not its methods! Example:
-        ```
-        Cat Barsik(10,3); fout.write((char *) &Barsik, sizeof Barsik); // writing the age and the weight of Barsik into a file
-        fin.read((char *) &Shustrik, sizeof Shustrik); // copying the age and the weight of the Barsik from a file into a new Object Shustrik
-        ```
+            ```
+            Cat Barsik(10,3); fout.write((char *) &Barsik, sizeof Barsik); // writing the age and the weight of Barsik into a file
+            fin.read((char *) &Shustrik, sizeof Shustrik); // copying the age and the weight of the Barsik from a file into a new Object Shustrik
+            ```
 1. Command-Line Processing!!! HECK YEAH!!!
     1. Two parameters are often used with main which are argc and argv: ```int main(int argc, char **argv)```
         1. The first argument passed is an integer count of the number of arguments on the command line where the program name itself is count as well! It's a good idea to test this argument to see if the expected number of arguments is received. 
@@ -134,7 +129,6 @@
             1. a pointer to an array of char
             1. an array of arrays of char
 1. Example Code:
-
     ```c++
     #include <fstream>
     #include <iostream>
