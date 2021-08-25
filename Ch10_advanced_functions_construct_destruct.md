@@ -22,7 +22,7 @@
     1. The **RETURN type** of the **OVERLOADING OPERATOR** should be of type **CONSTANT**. This will prevent any operation performed on its returned object ```++++i```. See **Listing 10.11**
     1. When overloading ***BINARY OPERATORS***, done the same way as postfix but make sure that the construct initializes the just created object of ReturnClass before it's being returned. ***SEE LISTING 10.14***: 
 
-        ```
+        ```c++
         <ReturnType> Class::OPERATOR<op> (<ParameterType> & rhs){ return ReturnClass(this->value <op> rhs.value) }
 
         Cat Cat::operator+ (Cat &rhs)
@@ -43,7 +43,7 @@
         ``` 
     1. It's a good idea to provide the class with its own **assignment operator**. This way we can make sure that the pointers contained in the ***lhs*** object are not being set to point to the **same memory locations** where the pointers of the **rhs** object are pointing to. Instead, we should write our own **assignment operator** to make sure that the pointers of the **lhs object** get the values of the pointers of the **rhs object**. Example:
 
-    ```
+    ```c++
     Cat & Cat::operator= (const Cat & rhs)
       {
         if (this = &rhs) return *this; // if we are equating lhs object to itself, we don't need to take care of object pointers locations
@@ -54,7 +54,7 @@
     ```
   * Example Code:
     
-    ```
+    ```c++
     #include <iostream>
     
     //-----------------------------------------------------------------------------------------------------------------------------
