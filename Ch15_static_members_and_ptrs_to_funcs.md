@@ -26,7 +26,7 @@
     1. Used in the same way as pointers to functions, but require an object of the correct class on which to invoke the pointer
     1. When the pointer to a member function of the DERIVED CLASS is set to point to an object of the DERIVED CLASS, visualization holds true! 
 1. Example Code:
-    ```  
+    ```c++
     #include <iostream>
     using namespace std;
     
