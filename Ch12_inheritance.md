@@ -5,7 +5,7 @@ INHERITANCE:
 
 1. Class Derivation Syntax:
 
-    ```
+    ```c++
     class derivedClass : accessType baseClass
     Example
     class Dog : public Mammal
@@ -32,13 +32,13 @@ INHERITANCE:
     1. **RETURN TYPE**
     1. **SIGNATURE**(function name and parameters).
   
-1. When overriding a method, the **overloaded versions** of the **original method** in the **BASE CLASS** are lost. Meaning if you override a method that takes no parameters, and this method in the base class was overloaded with its versions that takes parameters, these overloaded versions are now unaccessible and you must write you own implementation of overloaded versions
+1. When overriding a method, the **overloaded versions** of the **original method** in the **BASE CLASS** are lost. Meaning if you override a method that takes no parameters, and this method in the base class was overloaded with its versions that takes parameters, these overloaded versions are now unaccessable and you must write you own implementation of overloaded versions
 for your derived class. See pg 388.
 
 1. Referencing the **original, overridden method** from a **base class**: 
 If a method in the BASE Class was overridden and yet you'd like to use that method within one of the derived methods or perhaps a construct, you can call the BASE method by specifying the BASE class as the source using BaseClass::method() as shown.
 
-    ```
+    ```c++
     DerivedClass::advancedBark()
     {
       BaseClass::simpleBark(); // where simple bark is just "woof-woof"  
@@ -48,7 +48,7 @@ If a method in the BASE Class was overridden and yet you'd like to use that meth
 
 1. BASE Class initialization can be performed within the CONTRUCTOR of the DERIVED Class by calling the CONSTRUCTOR of the BASE Class in the INITIALIZATION STAGE of the CONSTRUCTOR as follows:
 
-    ```
+    ```c++
     DerivedClass(int x) :
     {    
       BaseClass(x), // Here we go, we call the BASE Class constructor and provide it with a value to initialize it with 
@@ -59,7 +59,7 @@ If a method in the BASE Class was overridden and yet you'd like to use that meth
   
 1. **VIRTUAL METHODS**: C++ extends its **polymorphism** to **allow pointers of base class type to be assigned to an object of the derived class type**. Using the keyword "virtual" in front of the method declared in the BASE class, we let the compiler know that this method is to be overridden by a method with the same name if contained in the DERIVED Class! Example:
 
-    ```
+    ```c++
     Class Mammal // BASE Class
     {
       -//- Constructors and Destructor come here...
@@ -76,7 +76,7 @@ If a method in the BASE Class was overridden and yet you'd like to use that meth
 1. **VIRTUAL DESTRUCTORS**: As a rule of thumb you MUST USE VIRTUAL DESTRUCTORS WHEN AT LEAST ONE METHOD IS VIRTUAL!!!
 For example, if we remove keyword virtual from the DESTRUCTORS in each class below, deallocating the object the pMammal pointer points to will result in removal of the Mammal part of the object and the memory leak will occur since the Dog and BentleyBear parts will not be deallocated!!! Next output occurs when destructors are not declared as virtual as they are supposed to be declared as:
   
-    * output when not using virtual destructor:
+    * output when **not** using virtual destructor:
 
     ```
     .Woooooooooooooooooooooooof!!!Wauw - wauw - wauw - wauw.
@@ -88,7 +88,7 @@ For example, if we remove keyword virtual from the DESTRUCTORS in each class bel
     Mammal Destructor.
     ```
   
-    * output when using virtual destructor:
+    * output when using **virtual destructor**:
 
     ```
     .Woooooooooooooooooooooooof!!!Wauw - wauw - wauw - wauw.
@@ -106,7 +106,7 @@ For example, if we remove keyword virtual from the DESTRUCTORS in each class bel
 
   
   
-    ```
+    ```c++
     #include <iostream>
     using namespace std;
     
