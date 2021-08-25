@@ -178,7 +178,7 @@
 									a template for storing a sequence of bits.
 
 1. Example Code:
-    ```
+    ```c++
     #include <iostream>
     #include <string>
     #include <vector>
