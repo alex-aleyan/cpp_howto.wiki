@@ -116,8 +116,9 @@
     1. All of the data can be written at once using write() method which accepts 2 arguments:
         1. type char pointer to the object (you must cast you object to be a char type pointer: (char *) Objectname;
         1. The number of characters expected to be read/written which can be determined using sizeof() function! Note: when writing and object using binary mode, only the object's data is stored in the file not its methods! Example:
-            ```
-            Cat Barsik(10,3); fout.write((char *) &Barsik, sizeof Barsik); // writing the age and the weight of Barsik into a file
+            ```c++
+            Cat Barsik(10,3); 
+            fout.write((char *) &Barsik, sizeof Barsik); // writing the age and the weight of Barsik into a file
             fin.read((char *) &Shustrik, sizeof Shustrik); // copying the age and the weight of the Barsik from a file into a new Object Shustrik
             ```
 1. Command-Line Processing!!! HECK YEAH!!!
