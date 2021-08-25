@@ -25,7 +25,7 @@ Things to Remember:
 1. Reference has properties of an ALIAS (#define) and of a POINTER since it can be used to pass a reference to a function:
 1. Declaring an reference:
 
-    ```
+    ```c++
     int &alias; // good
     int & alias; // good
     int& alias; // NOT GOOD!
@@ -42,7 +42,7 @@ Things to Remember:
     1. When declaring a method inside a class, use keyword **const** to make it a read only method: ```type GetData() const {return SomeData;}```
     1. When passing a pointer that point to an object, use next trick to **make the function think that it's a READ ONLY TYPE Object** even if it's not:
 
-    ```
+    ```c++
     const type * func(const type *ptr)
 		{
 		some stuff goes here. Similar trick can be used on REFERENCES, justsSee page 276 and 278 for details!
@@ -56,7 +56,7 @@ Things to Remember:
     ```const type * const ptr``` is a rad-only, set-const pointner; can only point to one object/location and can't change data in that object/location.
 
 1. Example Code:
-    ```
+    ```c++
     #include <iostream>
     
     class SimpleCat
