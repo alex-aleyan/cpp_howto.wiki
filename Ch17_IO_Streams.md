@@ -3,8 +3,7 @@
  * **\>\>** Extraction Operator (cin)
  * **<<** Insertion Operator (cout)
 
-1. Library: a collection of object files that can be linked to your program to provide addtional. This is the most basic form of code reuse.
-	Streams are generally less important for C++  since C++ has evolved to use operatin system or compiler vendorprovided graphical user interface GUI libraries.
+1. Library: a collection of object files that can be linked to your program to provide addtional. This is the most basic form of code reuse. Streams are generally less important for C++  since C++ has evolved to use operatin system or compiler vendorprovided graphical user interface GUI libraries.
 1. Streams and Buffers:
     1. streambuf Class: manages buffer, and its member functions provide capability to fill, empty, flush and manipulate the buffer.
     1. ios Class: is the base class to input and output stream classes. This class contains an object of streambuf as its data member (aggregation)
@@ -24,33 +23,22 @@
         some code comes here
     }
     ```
-    1. ```get(charTypeBuffer);``` accepts a buffer of type char and returns an iostream object (std::cin) which allows it to be concantenated as std::cin.get(a).get(b) or std::cin.get(a) >> get(b) which
-							is the same.
-    1. ```get(pointerToTypeCharArray, sizeOfArray, TerminatingCharacter = '\n');```: 
-				where the first argument is the address of the first byte of the array, the second parameter can be sizeof(par1), and the last one is the terminating character which defaults to \n
+    1. ```get(charTypeBuffer);``` accepts a buffer of type char and returns an iostream object (std::cin) which allows it to be concantenated as std::cin.get(a).get(b) or std::cin.get(a) >> get(b) which is the same.
+    1. ```get(pointerToTypeCharArray, sizeOfArray, TerminatingCharacter = '\n');```: where the first argument is the address of the first byte of the array, the second parameter can be sizeof(par1), and the last one is the terminating character which defaults to \n
     1. ```getline(pointerToTypeCharArray, sizeOfArray);```
     1. ```ignore(MaxNumOfCharacterToIgnore, TerminatingCharacter)```:
 				Throws away up to MaxNumofCharacterToIgnore number of characters until a newline character is found. SEE Listing17.8
     1. ```peek()```: allows to take a peek at at what's in the buffer by returning what's in there. Example if (cin.peek() == '#') cin.ignore(1,'#');
     1. ```read()```:
-
-	NOTE: ```get()``` leaves the termination characterin the input buffer and stops reading the buffer while getline(), but throws away the terminating character!!!
-
+    1. NOTE: ```get()``` leaves the termination character in the input buffer and stops reading the buffer while getline(), but throws away the terminating character!!!
 1. Member Functions of COUT:
     1. ```flush()```: used to flush the output buffer and can be used as std::cout << flush() or std::cout.flush
     1. ```put()```: used to write a single character into output buffer and returns an ostream reference so that put() can be concatenated as : std::cout.put('H').put('i);
-    1. ```write()```: works just like insertion operator cout << , but accepts the parameter of the maximum number of characters to write std::cout.write(textArray, arraySize);
-			Ex: cout.write(arrayName, sizeof(arrayName)); cout.write("Hey there", 9); 
-			it should be noted that if the size parameter is less than the array size, the text will be trancated and if it's greater than the array size, gibberish residing in the consequent memory
-			block will be printed.
-
+    1. ```write()```: works just like insertion operator cout << , but accepts the parameter of the maximum number of characters to write std::cout.write(textArray, arraySize); Example: ```cout.write(arrayName, sizeof(arrayName)); cout.write("Hey there", 9); ``` it should be noted that if the size parameter is less than the array size, the text will be trancated and if it's greater than the array size, gibberish residing in the consequent memory block will be printed.
 1. Manipulators, Flags and Formatting Instructions: determine which base (hex/decimal) to use, how wide to make the field, and what character to use to fill in that field.
-    1. ```cout.width()```: changes the width of the very next output field and reverts to default right after. Ex: cout.width(20) will not truncate text greater than 20 characters but will add white
-		space to text shorter than 20 characters/
+    1. ```cout.width()```: changes the width of the very next output field and reverts to default right after. Ex: cout.width(20) will not truncate text greater than 20 characters but will add white space to text shorter than 20 characters/
     1. ```cout.fill()```: When used with cout,width(), sets a particular character to be used by cout.width() to fill the white space.
-    1. ```cout.setf(ios::FLAGNAME)``` controls the iostream Set Flags. next FLAGNAMEs are available: showpoit,showpos, left, right, internal, scientific, fixed,showbase, uppercase, dec, oct, hex.
-			Note: the flags can also be concatenated into insertion operator as: cout << "The number is: " << hex << ourNumber << endl; notice, we use hex and not ios::hex when inserted!
-
+    1. ```cout.setf(ios::FLAGNAME)``` controls the iostream Set Flags. next FLAGNAMEs are available: showpoit,showpos, left, right, internal, scientific, fixed,showbase, uppercase, dec, oct, hex. Note: the flags can also be concatenated into insertion operator as: cout << "The number is: " << hex << ourNumber << endl; notice, we use hex and not ios::hex when inserted!
 1. Manipulating output summary:
     1. Special Characters:
         - ```'\n'```: New line
@@ -90,7 +78,7 @@
     1. First a file has to be opened by declaring an object of ofstream/ifstream class: 
         1. Declaring an object of class ofstream, and naming it fOut. Opening a file for output (to write into the file):
         
-        ```
+        ```c++
         ofstream fOut("myfile.cpp"); 
         ofstream fOut("myfile.cpp", ios::binary); 
         OR 
@@ -100,7 +88,7 @@
         
         1. Declaring an object of class ifstream, and naming it fIn. opening a file for input (to read from the file):
         
-        ```
+        ```c++
         ifstream fIn("myfile.cpp"); 
         ifstream fIn("myfile.cpp", ios::binary); 
         OR 
@@ -111,7 +99,7 @@
         1. Note: it should be noted that if the data to be written into a file is the object data, ios::binary should be used!
     1. You can then use the declared object just as you use the CIN or COUT:
 
-    ```
+    ```c++
     fOut << "This text will be written directly into the file\n";
     fOut << bufferArray << endl;
     fIn.get(ch); //read a character from a file into char type object.
@@ -131,12 +119,12 @@
     1. On some systems, all data is stored as binary and binary flag is ignored, or sometimes even illegal!
     1. Binary Files can store: integers, string, entire data structures!!!
     1. All of the data can be written at once using write() method which accepts 2 arguments:
-				1. type char pointer to the object (you must cast you object to be a char type pointer: (char *) Objectname;
-				1. The number of characters expected to be read/written which can be determined using sizeof() function!
-				Note: when writing and object using binary mode, only the object's data is stored in the file not its methods!
-				Ex:		Cat Barsik(10,3); fout.write((char *) &Barsik, sizeof Barsik); // writing the age and the weight of Barsik into a file
-						fin.read((char *) &Shustrik, sizeof Shustrik); // copying the age and the weight of the Barsik from a file into a new Object Shustrik
-
+        1. type char pointer to the object (you must cast you object to be a char type pointer: (char *) Objectname;
+        1. The number of characters expected to be read/written which can be determined using sizeof() function! Note: when writing and object using binary mode, only the object's data is stored in the file not its methods! Example:
+        ```
+        Cat Barsik(10,3); fout.write((char *) &Barsik, sizeof Barsik); // writing the age and the weight of Barsik into a file
+        fin.read((char *) &Shustrik, sizeof Shustrik); // copying the age and the weight of the Barsik from a file into a new Object Shustrik
+        ```
 1. Command-Line Processing!!! HECK YEAH!!!
     1. Two parameters are often used with main which are argc and argv: ```int main(int argc, char **argv)```
         1. The first argument passed is an integer count of the number of arguments on the command line where the program name itself is count as well! It's a good idea to test this argument to see if the expected number of arguments is received. 
@@ -145,10 +133,9 @@
             1. a pointer to a char
             1. a pointer to an array of char
             1. an array of arrays of char
-
 1. Example Code:
 
-    ```
+    ```c++
     #include <fstream>
     #include <iostream>
     using namespace std;
