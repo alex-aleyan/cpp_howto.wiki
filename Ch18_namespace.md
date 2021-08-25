@@ -5,7 +5,7 @@
 
 1. Declaring NAMESPACE:
     
-    ```
+    ```c++
     namespace Window
     {
       void move( int x, int y);
@@ -27,7 +27,7 @@
     
 1. Nesting NAMESPACES: a namespace can be nested within another namespace:
     
-    ```
+    ```c++
     namespace Window
     {
       namespace Pane
@@ -51,7 +51,7 @@
 1. NOTE: Remember, variables local to a function/block have higher priority over global variables unless explicitly specified using accessor specifiers!!!
 1. Example Code:
 
-    ```
+    ```c++
     #include <iostream>
     
     
