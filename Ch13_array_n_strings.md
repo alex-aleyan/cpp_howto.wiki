@@ -20,7 +20,7 @@
 1. You can use pointers to combine 2 arrays into 1 and with the string you can use strcat() to concatenate them.
 
 
-    ```
+    ```c++
     #include <iostream>
     
     class Cat
