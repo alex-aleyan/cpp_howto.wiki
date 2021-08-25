@@ -23,7 +23,7 @@ UNDERSTANDING OBJECT-ORIENTED PROGRAMMING:
 
 1. Declaring a Class, syntax:
 
-    ```
+    ```c++
     class Cat
     {
     unsigned int itsAge;
@@ -48,7 +48,7 @@ UNDERSTANDING OBJECT-ORIENTED PROGRAMMING:
 
 1. Specifying ACCESS, syntax:
 
-    ```
+    ```c++
     class Cat
     {
     public:
@@ -95,9 +95,7 @@ UNDERSTANDING OBJECT-ORIENTED PROGRAMMING:
 
 1. Class Interface: is the Declaration of the class. It's called Interface since the user uses the class Declaration as a reference to how to use the class. 
 
-
-
-    ```
+    ```c++
     #include <iostream>
     
     // Class Interface starts here and stretches through the next 23 lines:
