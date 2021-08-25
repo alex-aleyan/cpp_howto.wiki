@@ -6,7 +6,7 @@
 1. Building a Template Definition: Two ways to declare a template:
     1. 1st way:
         
-        ```
+        ```c++
         template <class TypeParameter>    // Preferred when creating new class types
           class className
           {
@@ -16,7 +16,7 @@
         
     1. 2nd way:
         
-        ```
+        ```c++
         template <typename TypeParameter>   // Notice, using keyword "typename" preferred when creating new non-class types
           class className
           {
@@ -30,7 +30,7 @@
             - TypeParameter is the user defined name for a parameter to be passed to be used by the further declared class.
         1. Example:
             
-            ```
+            ```c++
             template <class T>
             class Array
             {
@@ -45,7 +45,7 @@
 1. Instantiating an object using parameterized class (template), next syntax is used: className<specifiedType> instance;
     - Example:
         
-        ```
+        ```c++
         Array<int> anIntArray;
         Array<Animal> anAnimalArray;
         ```
@@ -58,7 +58,7 @@
 1. Functions that accept Instantiated Template Objects, next syntax is used: returnType Func(className<specifiedType> &);
     - Example:
         
-        ```
+        ```c++
         void myFunction(Array<int> &); 
         // remember that Array is a type since it's a "templated" class
         // "int" specifies the template parameter
@@ -67,7 +67,7 @@
         
     - BEWARRRRRE:
         
-        ```
+        ```c++
         void myFunction(Array<T> &); // <-- is INVALID!!! it cannot accept an object of unspecified type. Only TEMPLATE functions can do it!!!!
         void myFunction(Array &);	//	is also wrong because Array is a "templated" class, and not just a class
         ```
@@ -75,14 +75,14 @@
 1. Template Function: a function that can accept an argument of type yet to be specified. Next syntax is used:
     - Example:
         
-        ```
+        ```c++
         template <class T>
         void MyTemplateFuntion(Array<T> &);
         ```
         
     - Template functions can also take instances of the template: // well. regular functions can do it too (see #6) so nothing exciting here
         
-        ```
+        ```c++
         template <class T>
         void MyTemplateFuntion(Array<T> &, Array<int>&);
         ```
@@ -95,7 +95,7 @@
     1. General Template Friend Class or Function. 
         - Next syntax is used: 
             
-            ```
+            ```c++
             template <class T>
             friend returnType funcName(Array<T>& )
             ```
