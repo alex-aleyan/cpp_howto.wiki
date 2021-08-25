@@ -6,7 +6,7 @@
 
 1. **AGGREGATION/CONTAINMENT** (HAS-AN RELATIONSHIP; perhaps HAS-AN OBJECT): AN OBJECT OF ONE CLASS CONTAINED WITHIN ANOTHER CLASS AS A MEMBER DATA. The disadvantage of aggregation is that it increases the number of object to be created when the aggregating class is used to create an object.
 
-    ```
+    ```c++
     Class Name { };
     Class Address {};
     Class Employee { 
@@ -39,7 +39,7 @@
         1. **Non-Inheritable**: if Class A friends with Class B, and Class C inherits class A publicly, the class C does not have access to class B methods/data.
         1. **Non-Transferable**: if Class A friends with Class B, and class C friends with class B, the class A is not firneds with class C.
         1. **Non-Commutative**: if Class A befriends Class B, the Class B does not befriend class A by default. Thus, Class B has full access to Class A while Class A DOES NOT have full access to Class B 
-            ```
+            ```c++
             class ClassA
             {
             public:
@@ -55,12 +55,9 @@
 	
 NOTES:
   - Aggregation is preferred over private inheritance since aggregation hides the details of implementation while inheritance exposes the details of implementation.
-
   
   
-  
-  
-    ``` 
+    ``` c++
     #include <iostream>
     //#include <string.h>
     using namespace std;
