@@ -1,7 +1,7 @@
 ### WORKING WITH STREAMS:
  * Learn: operating system(terminal) and Vendor Supplied GUI libraries!!!
- * \>\> Extraction Operator (cin)
- * << Insertion Operator (cout)
+ * **\>\>** Extraction Operator (cin)
+ * **<<** Insertion Operator (cout)
 
 1. Library: a collection of object files that can be linked to your program to provide addtional. This is the most basic form of code reuse.
 	Streams are generally less important for C++  since C++ has evolved to use operatin system or compiler vendorprovided graphical user interface GUI libraries.
@@ -16,12 +16,14 @@
     1. ```cerr```:	handles unbuffered output to the standard error device, the console screen. Because things are unbuffered, everything sent tocerr is writtento the standard error device immediately, without waiting for the buffer to fill up.
     1. ```clog```:	Handles buffer error messages that are output to the standard error device, the console screen, and is common to be redirected to log file.
 1. Member Functions of CIN:
-    1. ```get()``` with no parameters: returns a value of a character found and returns EOF (Ctrl + Z on DOS, Ctrl + D on Linux) if the end of file is reached!
-			example:	char ch; 
-						while (	(	ch = std::cin.get()	) != EOF) 
-						{		
-							some code comes here
-						}
+    1. ```get()``` with no parameters: returns a value of a character found and returns EOF (Ctrl + Z on DOS, Ctrl + D on Linux) if the end of file is reached! Example:
+    ```c++
+    char ch; 
+    while ( (ch = std::cin.get() ) != EOF) 
+    {		
+        some code comes here
+    }
+    ```
     1. ```get(charTypeBuffer);``` accepts a buffer of type char and returns an iostream object (std::cin) which allows it to be concantenated as std::cin.get(a).get(b) or std::cin.get(a) >> get(b) which
 							is the same.
     1. ```get(pointerToTypeCharArray, sizeOfArray, TerminatingCharacter = '\n');```: 
