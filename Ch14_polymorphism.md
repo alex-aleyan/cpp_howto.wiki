@@ -26,7 +26,7 @@ POLYMORPHISM: (GOLDEN 3: **VIRITUAL METHODS**, **TEMPLATES**, and **MULTIPLE INH
     1. Look more into v-pointers!
 
   
-    ```
+    ```c++
     #include <iostream>
     using namespace std;
     
