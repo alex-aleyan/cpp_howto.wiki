@@ -23,7 +23,7 @@ Things to Remember:
 1. If a method of a class is defined during the **class declaration**, this method is defined as an **inline function/method automatically**.
 1. THIS pointer: Each class member function/method has a hidden parameter THIS pointer. THIS pointer is automatically set to point to the object of the declared class. Thus, it can be used on data and methods within definitions local to that object. See page 244.
 1. Reference has properties of an ALIAS (#define) and of a POINTER since it can be used to pass a reference to a function:
-1. Declaring an reference:
+1. Declaring a reference:
 
     ```c++
     int &alias; // good
