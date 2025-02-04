@@ -5,7 +5,7 @@ UNDERSTANDING OBJECT-ORIENTED PROGRAMMING:
     1. **PROCEDURE** - smaller units of repeatable activities (functions: add(a,b){return (a + b)})
     1. **STRUCTURES** - packages of assembled data (can't containt functions, but can contain pointers to functions) 
     1. **PROCEDURAL** - C is a PROCEDURAL language as opposed to Object Oriented Language which makes C difficult to manage, maintain and extend. 
-1. Object-Oriented Languages build a strong link between the Data Structures and the Methods that manipulate that Data and have a closer fit to the way humans think, improving communication and improving the quality of delivered software. C++ was created as a bridge between Object-Oriented Programming and C.
+    1. **Object-Oriented** - OOP Languages build a strong link between the Data Structures and the Methods that manipulate that Data and have a closer fit to the way humans think, improving communication and improving the quality of delivered software. C++ was created as a bridge between Object-Oriented Programming and C.
 1. When creating a variable, its TYPE tells you: 
     1. The amount of memory the variable occupies.
     1. What kind of information it can hold.
